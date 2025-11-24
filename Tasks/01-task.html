@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 01</title>
+    <style>
+        .namesInfo{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin-left: 1em;
+            margin-bottom: 0.5em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="namesInfo" id="namesInfo1"></div>
+    <div class="namesInfo" id="namesInfo2"></div>
+
+    <script>
+       function User(first_name, last_name) {
+        this.first_name = first_name;
+        this.last_name = last_name;
+
+        this.ShowInfo = function (element) {
+            element.insertAdjacentHTML("beforeend", `First Name: ${this.first_name} <br />`);
+            element.insertAdjacentHTML("beforeend", `Last Name: ${this.last_name} <br />`);
+        };
+       }
+
+       let user1 = new User("Ivan", "Ivanov");
+       let user2 = new User("Olga", "Petrova");
+       let namesInfo1 = document.querySelector("#namesInfo1");
+       let namesInfo2 = document.querySelector("#namesInfo2");
+       user1.ShowInfo(namesInfo1);
+       user2.ShowInfo(namesInfo2);
+    </script>
+</body>
+
+</html>
